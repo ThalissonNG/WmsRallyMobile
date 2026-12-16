@@ -1,6 +1,6 @@
 import flet as ft
 import requests
-from routes.config.config import base_url, colorVariaveis, user_info
+from routes.config.config import get_base_url, colorVariaveis, user_info
 
 
 def buscar_pedido_unico(page: ft.Page, navigate_to, header):
@@ -70,7 +70,7 @@ def buscar_pedido_unico(page: ft.Page, navigate_to, header):
     def verificar_pedido_aberto(matricula, codfilial):
         try:
             response = requests.post(
-                f"{base_url}/buscarPedidoUnico",
+                f"{get_base_url()}/buscarPedidoUnico",
                 json={
                     "matricula": matricula,
                     "codfilial": codfilial,
@@ -104,7 +104,7 @@ def buscar_pedido_unico(page: ft.Page, navigate_to, header):
         
         try:
             response = requests.post(
-                f"{base_url}/buscarPedidoUnico",
+                f"{get_base_url()}/buscarPedidoUnico",
                 json={
                     "numped": numped,
                     "matricula": matricula,
@@ -151,7 +151,7 @@ def buscar_pedido_unico(page: ft.Page, navigate_to, header):
         print(f"Finalizando pedido: {numped}")
         try:
             response = requests.post(
-                f"{base_url}/buscarPedidoUnico",
+                f"{get_base_url()}/buscarPedidoUnico",
                 json={
                     "numped": numped,
                     "matricula": matricula,

@@ -1,6 +1,6 @@
 import flet as ft
 import requests
-from routes.config.config import base_url, colorVariaveis, user_info
+from routes.config.config import get_base_url, colorVariaveis, user_info
 
 def os_avulsa_saida(page, navigate_to, header):
     # Usuário e filial
@@ -109,7 +109,7 @@ def os_avulsa_saida(page, navigate_to, header):
         page.update()
 
         try:
-            response = requests.post(f"{base_url}/os_avulsa_saida", json=payload)
+            response = requests.post(f"{get_base_url()}/os_avulsa_saida", json=payload)
             response.raise_for_status()
             dados_endereco = response.json().get("endereco")
             print(f"Dados do endereço: {dados_endereco}")
@@ -257,7 +257,7 @@ def validar_codbarra_produto(e, page, navigate_to, dados_endereco, dynamic_secti
 
     try:
         response = requests.post(
-            f"{base_url}/os_avulsa_saida",
+            f"{get_base_url()}/os_avulsa_saida",
             json={
                 "codprod": codprod,
                 "codbarra": entrada,
@@ -355,7 +355,7 @@ def validar_quantidade(e, page, navigate_to, dados_endereco, dynamic_section, co
     }
 
     try:
-        resp = requests.post(f"{base_url}/os_avulsa_saida", json=payload)
+        resp = requests.post(f"{get_base_url()}/os_avulsa_saida", json=payload)
         resp.raise_for_status()
         snack_bar(
             "Separação concluída com sucesso!",

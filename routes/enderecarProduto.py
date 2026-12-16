@@ -1,6 +1,6 @@
 import flet as ft
 import requests
-from routes.config.config import base_url, user_info, colorVariaveis
+from routes.config.config import get_base_url, user_info, colorVariaveis
 
 def enderecar_produto(page: ft.Page, navigate_to, header, arguments):
     codprod = arguments.get("codprod", "N/A")
@@ -27,7 +27,7 @@ def enderecar_produto(page: ft.Page, navigate_to, header, arguments):
     def guardar_produto(page, codendereco, numbonus):
         try:
             response = requests.post(
-                f"{base_url}/guardarProduto",
+                f"{get_base_url()}/guardarProduto",
                 json={
                     "codendereco": codendereco,
                     "matricula": matricula,
@@ -74,7 +74,7 @@ def enderecar_produto(page: ft.Page, navigate_to, header, arguments):
     def consultar_endereco(codprod, codfilial):
         codprod = str(codprod)
         response = requests.post(
-            f"{base_url}/consultarProdutoEndereco",
+            f"{get_base_url()}/consultarProdutoEndereco",
             json={
                 "codbarra": codprod,
                 "codfilial": codfilial

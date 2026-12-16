@@ -1,6 +1,6 @@
 import flet as ft
 import requests
-from routes.config.config import base_url, colorVariaveis, user_info
+from routes.config.config import get_base_url, colorVariaveis, user_info
 
 def separar_pedido_var(page: ft.Page, navigate_to, header, arguments=None):
     print(f"Separar pedido var")
@@ -76,7 +76,7 @@ def separar_pedido_var(page: ft.Page, navigate_to, header, arguments=None):
     def buscar_itens_pedido(numped, codfilial):
         # print(f"Buscando itens do pedido {numped} na filial {codfilial}")
         response = requests.get(
-            f"{base_url}/separarPedidoVar/{numped}",
+            f"{get_base_url()}/separarPedidoVar/{numped}",
             params={
                 "codfilial": codfilial,
             }
@@ -203,7 +203,7 @@ def separar_pedido_var(page: ft.Page, navigate_to, header, arguments=None):
             # print(f"Validando código de barras {codbarra} para o produto {codprod_item}")
             try:
                 response = requests.get(
-                    f"{base_url}/separarPedidoVar/{pedido}",
+                    f"{get_base_url()}/separarPedidoVar/{pedido}",
                     params={
                         "codfilial": codfilial,
                         "codprod": codprod_item,
@@ -244,7 +244,7 @@ def separar_pedido_var(page: ft.Page, navigate_to, header, arguments=None):
         def pular_produto(e, codprod_item):
             try:
                 response = requests.patch(
-                    f"{base_url}/separarPedidoVar/{pedido}",
+                    f"{get_base_url()}/separarPedidoVar/{pedido}",
                     json={
                         "codprod": codprod_item,
                         "action": "pular"
@@ -391,7 +391,7 @@ def separar_pedido_var(page: ft.Page, navigate_to, header, arguments=None):
     def finalizar_separacao(numped):
         try:
             response = requests.post(
-                f"{base_url}/separarPedidoVar/{numped}",
+                f"{get_base_url()}/separarPedidoVar/{numped}",
                 json={
                     "matricula": matricula,
                     "codfilial": codfilial

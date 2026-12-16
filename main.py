@@ -1,6 +1,6 @@
 import flet as ft
 import requests
-from routes.config.config import base_url, colorVariaveis, app_version
+from routes.config.config import get_base_url, colorVariaveis, app_version, load_server_url
 from routes.menu import menu_page
 from routes.configuracoes import configuracoes_page
 from routes.armazenarEtiqueta import buscar_etiqueta
@@ -181,7 +181,7 @@ def main(page: ft.Page):
 
             try:
                 response = requests.post(
-                    base_url + "/login",
+                    get_base_url() + "/login",
                     json={"username": username.value, "password": password.value},
                 )
                 print(f"Status code: {response.status_code}")
@@ -262,7 +262,7 @@ def main(page: ft.Page):
 
         def validar_versao():
             try:
-                r = requests.post(f"{base_url}/verificarVersao", json={"versao": app_version}, timeout=8)
+                r = requests.post(f"{get_base_url()}/verificarVersao", json={"versao": app_version}, timeout=8)
 
                 if r.status_code in (200, 204):
                     print("Versão atualizada")
@@ -358,6 +358,7 @@ def main(page: ft.Page):
 
 
     # Inicializa a navegação na tela de login
+    load_server_url(page)
     navigate_to("/login")
 
 # Inicializa o aplicativo

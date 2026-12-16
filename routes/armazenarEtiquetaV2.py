@@ -1,6 +1,6 @@
 import flet as ft
 import requests
-from routes.config.config import base_url, colorVariaveis, user_info
+from routes.config.config import get_base_url, colorVariaveis, user_info
 
 def armazenar_etiqueta_v2(page: ft.Page, navigate_to, header, arguments):
     codfilial = user_info.get("codfilial")
@@ -40,7 +40,7 @@ def armazenar_etiqueta_v2(page: ft.Page, navigate_to, header, arguments):
     def buscar_dados(codetiqueta):
         try:
             response = requests.get(
-                f"{base_url}/armazenar_etiqueta/{codetiqueta}",
+                f"{get_base_url()}/armazenar_etiqueta/{codetiqueta}",
                 params={
                     "codfilial": codfilial
                 }
@@ -123,7 +123,7 @@ def armazenar_etiqueta_v2(page: ft.Page, navigate_to, header, arguments):
 
         try:
             response = requests.post(
-                f"{base_url}/armazenar_etiqueta/{codetiqueta}",
+                f"{get_base_url()}/armazenar_etiqueta/{codetiqueta}",
                 json={
                     "codfilial": codfilial,
                     "matricula": matricula,

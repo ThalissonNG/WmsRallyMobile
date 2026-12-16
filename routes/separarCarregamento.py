@@ -1,6 +1,6 @@
 import flet as ft
 import requests
-from routes.config.config import colorVariaveis, user_info, base_url, snack_bar
+from routes.config.config import colorVariaveis, user_info, get_base_url, snack_bar
 
 def separar_carregamento(page: ft.Page, navigate_to, header, arguments):
     codfilial = user_info['codfilial']
@@ -64,7 +64,7 @@ def separar_carregamento(page: ft.Page, navigate_to, header, arguments):
 
     def buscar_dados(numcar):
         try:
-            url = f"{base_url}/separar_carregamento/{numcar}"
+            url = f"{get_base_url()}/separar_carregamento/{numcar}"
             response = requests.get(url)
             # print(response.json())
             mensagem = response.json()['message']
@@ -197,7 +197,7 @@ def separar_carregamento(page: ft.Page, navigate_to, header, arguments):
             if int(codveiculo) == int(codveiculo_input):
                 print("Validado")
                 try:
-                    url = f"{base_url}/separar_carregamento/{numcar}"
+                    url = f"{get_base_url()}/separar_carregamento/{numcar}"
                     payload = {
                         "action": "separar",
                         "codveiculo": codveiculo_input,
@@ -254,7 +254,7 @@ def separar_carregamento(page: ft.Page, navigate_to, header, arguments):
 
     def finalizar_carregamento(numcar):
         try:
-            url = f"{base_url}/separar_carregamento/{numcar}"
+            url = f"{get_base_url()}/separar_carregamento/{numcar}"
             payload = {
                 "action": "finalizar",
                 "numcar": numcar

@@ -1,6 +1,6 @@
 import flet as ft
 import requests
-from routes.config.config import base_url, colorVariaveis, user_info
+from routes.config.config import get_base_url, colorVariaveis, user_info
 
 def conferir_bonus(page, navigate_to, header, arguments):
     matricula = user_info.get("matricula")
@@ -53,7 +53,7 @@ def conferir_bonus(page, navigate_to, header, arguments):
     def buscar_dados_bonus(numbonus):
         try:
             response = requests.post(
-                f"{base_url}/conferir_bonus",
+                f"{get_base_url()}/conferir_bonus",
                 json={
                     "numbonus": numbonus,
                     "action": "buscar_itens"
@@ -318,7 +318,7 @@ def conferir_bonus(page, navigate_to, header, arguments):
 
         try:
             response = requests.post(
-                f"{base_url}/conferir_bonus",
+                f"{get_base_url()}/conferir_bonus",
                 json={
                     "codetiqueta": codetiqueta,
                     "action": "validar_etiqueta",
@@ -342,7 +342,7 @@ def conferir_bonus(page, navigate_to, header, arguments):
         
         try:
             response = requests.post(
-                f"{base_url}/conferir_bonus",
+                f"{get_base_url()}/conferir_bonus",
                 json={
                     "codbarra": codbarra,
                     "action": "validar_codbarra",
@@ -377,7 +377,7 @@ def conferir_bonus(page, navigate_to, header, arguments):
 
         try:
             response = requests.post(
-                f"{base_url}/conferir_bonus",
+                f"{get_base_url()}/conferir_bonus",
                 json={
                     "codprod": codprod,
                     "qt": qt,
@@ -406,7 +406,7 @@ def conferir_bonus(page, navigate_to, header, arguments):
 
         try:
             response = requests.post(
-                f"{base_url}/conferir_bonus",
+                f"{get_base_url()}/conferir_bonus",
                 json={
                     "codprod": codprod,
                     "qt": qt,
@@ -504,7 +504,7 @@ def conferir_bonus(page, navigate_to, header, arguments):
     def finalizar(page, numbonus):
         try:
             response = requests.post(
-                f"{base_url}/conferir_bonus",
+                f"{get_base_url()}/conferir_bonus",
                 json={
                     "numbonus": numbonus,
                     "matricula": matricula,

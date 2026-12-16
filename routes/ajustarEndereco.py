@@ -1,6 +1,6 @@
 import flet as ft
 import requests
-from routes.config.config import base_url, colorVariaveis, user_info
+from routes.config.config import get_base_url, colorVariaveis, user_info
 
 def ajustar_endereco(page: ft.Page, navigate_to, header):
     matricula = user_info.get("matricula")
@@ -18,7 +18,7 @@ def ajustar_endereco(page: ft.Page, navigate_to, header):
 
     def validar_endereco(codendereco, codfilial):
         response = requests.get(
-            f"{base_url}/ajustar_endereco/{codendereco}",
+            f"{get_base_url()}/ajustar_endereco/{codendereco}",
         )
         print(f"Status code: {response.status_code}")
         print(f"Response: {response.json()}")
@@ -35,7 +35,7 @@ def ajustar_endereco(page: ft.Page, navigate_to, header):
 
     def atualizar_dados(codendereco, codprod, capacidade, reposicao, validade, qt):
         response = requests.put(
-            f"{base_url}/ajustar_endereco/{codendereco}",
+            f"{get_base_url()}/ajustar_endereco/{codendereco}",
             json={
                 "codprod": codprod,
                 "qt": qt,

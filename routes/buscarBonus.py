@@ -1,6 +1,6 @@
 import flet as ft
 import requests
-from routes.config.config import base_url, colorVariaveis, user_info
+from routes.config.config import get_base_url, colorVariaveis, user_info
 
 def buscar_bonus(page: ft.Page, navigate_to, header):
     matricula = user_info.get("matricula")
@@ -22,7 +22,7 @@ def buscar_bonus(page: ft.Page, navigate_to, header):
             return
         
         response = requests.post(
-            base_url + "/buscar_bonus",
+            get_base_url() + "/buscar_bonus",
             json={
                 "numbonus": numbonus,
                 "codfilial": codfilial,

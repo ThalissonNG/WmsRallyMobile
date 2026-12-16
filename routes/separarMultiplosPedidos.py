@@ -1,6 +1,6 @@
 import flet as ft
 import requests
-from routes.config.config import colorVariaveis, base_url, user_info, snack_bar
+from routes.config.config import colorVariaveis, get_base_url, user_info, snack_bar
 
 def separar_multiplos_pedidos(page: ft.Page, navigate_to, header, arguments=None):
     print(f"Arguments recebidos: {arguments}")
@@ -16,7 +16,7 @@ def separar_multiplos_pedidos(page: ft.Page, navigate_to, header, arguments=None
     def buscar_itens_pedido(numpeds, codfilial):
         try:
             response = requests.get(
-                f"{base_url}/separar_multiplos_pedido",
+                f"{get_base_url()}/separar_multiplos_pedido",
                 params={
                     "numpeds": numpeds,
                     "codfilial": codfilial,
@@ -212,7 +212,7 @@ def separar_multiplos_pedidos(page: ft.Page, navigate_to, header, arguments=None
                 return
             try:
                 response = requests.get(
-                    f"{base_url}/separar_multiplos_pedido",
+                    f"{get_base_url()}/separar_multiplos_pedido",
                     params={
                         "codfilial": codfilial,
                         "codbarra": codbarra,
@@ -310,7 +310,7 @@ def separar_multiplos_pedidos(page: ft.Page, navigate_to, header, arguments=None
         def pular_produto_acao(e):
             try:
                 response = requests.patch(
-                    f"{base_url}/separar_multiplos_pedido",
+                    f"{get_base_url()}/separar_multiplos_pedido",
                     json={
                         "codprod": codprod_item,
                         "numped": numped_item,
@@ -418,7 +418,7 @@ def separar_multiplos_pedidos(page: ft.Page, navigate_to, header, arguments=None
                         numped_atual = peds[17]
 
             response = requests.post(
-                f"{base_url}/separar_multiplos_pedido",
+                f"{get_base_url()}/separar_multiplos_pedido",
                 json={
                     "matricula": matricula,
                     "codfilial": codfilial,

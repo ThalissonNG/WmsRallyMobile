@@ -1,6 +1,6 @@
 import flet as ft
 import requests
-from routes.config.config import base_url, colorVariaveis, user_info
+from routes.config.config import get_base_url, colorVariaveis, user_info
 
 def cadastrar_codbarra(e, navigate_to, header):
     matricula = user_info['matricula']
@@ -9,7 +9,7 @@ def cadastrar_codbarra(e, navigate_to, header):
     def cadastrar_produto(e, codbarra, codprod, qt):
         try:
             response = requests.post(
-                f"{base_url}/cadastrar_codbarra",
+                f"{get_base_url()}/cadastrar_codbarra",
                 json={
                     "codbarra":codbarra,
                     "codprod":codprod,

@@ -1,6 +1,6 @@
 import flet as ft
 import requests
-from routes.config.config import base_url, colorVariaveis, user_info
+from routes.config.config import get_base_url, colorVariaveis, user_info
 
 def separar_pedido_dist(page: ft.Page, navigate_to, header, arguments=None):
     matricula = user_info.get("matricula")
@@ -75,7 +75,7 @@ def separar_pedido_dist(page: ft.Page, navigate_to, header, arguments=None):
     def buscar_itens_pedido(numped, codfilial):
         # print(f"Buscando itens do pedido {numped} na filial {codfilial}")
         response = requests.get(
-            f"{base_url}/separarPedidoDist/{numped}",
+            f"{get_base_url()}/separarPedidoDist/{numped}",
             params={
                 "codfilial": codfilial,
             }
@@ -202,7 +202,7 @@ def separar_pedido_dist(page: ft.Page, navigate_to, header, arguments=None):
             # print(f"Validando código de barras {codbarra} para o produto {codprod_item}")
             try:
                 response = requests.get(
-                    f"{base_url}/separarPedidoDist/{pedido}",
+                    f"{get_base_url()}/separarPedidoDist/{pedido}",
                     params={
                         "codfilial": codfilial,
                         "codprod": codprod_item,
@@ -243,7 +243,7 @@ def separar_pedido_dist(page: ft.Page, navigate_to, header, arguments=None):
         def pular_produto(e, codprod_item):
             try:
                 response = requests.patch(
-                    f"{base_url}/separarPedidoDist/{pedido}",
+                    f"{get_base_url()}/separarPedidoDist/{pedido}",
                     json={
                         "codprod": codprod_item,
                         "action": "pular"
@@ -394,7 +394,7 @@ def separar_pedido_dist(page: ft.Page, navigate_to, header, arguments=None):
     def finalizar_separacao(numped):
         try:
             response = requests.post(
-                f"{base_url}/separarPedidoDist/{numped}",
+                f"{get_base_url()}/separarPedidoDist/{numped}",
                 json={
                     "matricula": matricula,
                     "codfilial": codfilial

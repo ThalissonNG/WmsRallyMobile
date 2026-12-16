@@ -1,6 +1,6 @@
 import flet as ft
 import requests
-from routes.config.config import base_url, colorVariaveis, user_info
+from routes.config.config import get_base_url, colorVariaveis, user_info
 
 
 # ... (imports e início iguais)
@@ -23,7 +23,7 @@ def separar_pedido_unico(page: ft.Page, navigate_to, header):
     def buscar_itens():
         try:
             resp = requests.post(
-                f"{base_url}/separarPedidoUnico",
+                f"{get_base_url()}/separarPedidoUnico",
                 json={"action": "buscar_dados", "matricula": matricula, "codfilial": codfilial},
             )
             resp.raise_for_status()
@@ -296,7 +296,7 @@ def separar_pedido_unico(page: ft.Page, navigate_to, header):
     def finalizar(e):
         try:
             resp = requests.post(
-                f"{base_url}/separarPedidoUnico",
+                f"{get_base_url()}/separarPedidoUnico",
                 json={"action": "finalizar", "matricula": matricula, "dados_resumo": dados_resumo},
             )
             if resp.status_code == 200:

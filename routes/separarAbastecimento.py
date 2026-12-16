@@ -1,6 +1,6 @@
 import flet as ft
 import requests
-from routes.config.config import base_url, colorVariaveis, user_info
+from routes.config.config import get_base_url, colorVariaveis, user_info
 
 def separar_abastecimento(page: ft.Page, navigate_to, header, arguments):
     matricula = user_info.get("matricula")
@@ -20,7 +20,7 @@ def separar_abastecimento(page: ft.Page, navigate_to, header, arguments):
 
     def buscar_dados_os(numos):
         response = requests.post(
-            base_url + "/abastecimento",
+            get_base_url() + "/abastecimento",
             json={
                 "numos": numos,
                 "matricula": matricula,
@@ -168,7 +168,7 @@ def separar_abastecimento(page: ft.Page, navigate_to, header, arguments):
 
     def atualizar_endereco_picking(codendereco, numos, page):
         response = requests.post(
-            base_url + "/abastecimento",
+            get_base_url() + "/abastecimento",
             json={
                 "codendereco": codendereco,
                 "numos": numos,
@@ -207,7 +207,7 @@ def separar_abastecimento(page: ft.Page, navigate_to, header, arguments):
 
     def busca_picking(codprod, codfilial):
         response = requests.post(
-            base_url + "/abastecimento",
+            get_base_url() + "/abastecimento",
             json={
                 "codprod": codprod,
                 "codfilial": codfilial,
@@ -236,7 +236,7 @@ def separar_abastecimento(page: ft.Page, navigate_to, header, arguments):
     def atualizar_quantidade_separada(numos, codprod, quantidade, codendereco):
         nonlocal container_principal
         response = requests.post(
-            base_url + "/abastecimento",
+            get_base_url() + "/abastecimento",
             json={
                 "numos": numos,
                 "codprod": codprod,

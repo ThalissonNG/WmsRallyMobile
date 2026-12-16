@@ -1,6 +1,6 @@
 import flet as ft
 import requests
-from routes.config.config import base_url, colorVariaveis, user_info
+from routes.config.config import get_base_url, colorVariaveis, user_info
 
 def separar_abastecimentoV2(page: ft.Page, navigate_to, header, arguments):
     matricula = user_info.get("matricula")
@@ -24,7 +24,7 @@ def separar_abastecimentoV2(page: ft.Page, navigate_to, header, arguments):
 
     def buscar_pulmao(numos, matricula, codfilial):
         response = requests.get(
-            base_url + f"/separar_abastecimentoV2/{numos}",
+            get_base_url() + f"/separar_abastecimentoV2/{numos}",
             params={
                 "numos": numos,
                 "matricula": matricula,
@@ -133,7 +133,7 @@ def separar_abastecimentoV2(page: ft.Page, navigate_to, header, arguments):
                 return
 
             response = requests.patch(
-                base_url + f"/separar_abastecimentoV2/{numos}",
+                get_base_url() + f"/separar_abastecimentoV2/{numos}",
                 json={
                     "codprod": codprod,
                     "codbarra": codbarra,
@@ -196,7 +196,7 @@ def separar_abastecimentoV2(page: ft.Page, navigate_to, header, arguments):
                 return
             
             response = requests.patch(
-                base_url + f"/separar_abastecimentoV2/{numos}",
+                get_base_url() + f"/separar_abastecimentoV2/{numos}",
                 json={
                     "codprod": codprod,
                     "qt": qt,
@@ -272,7 +272,7 @@ def separar_abastecimentoV2(page: ft.Page, navigate_to, header, arguments):
 
     def buscar_picking(numos, codfilial):
         response = requests.get(
-            base_url + f"/separar_abastecimentoV2/{numos}",
+            get_base_url() + f"/separar_abastecimentoV2/{numos}",
             params={
                 "numos": numos,
                 "codfilial": codfilial,
@@ -338,7 +338,7 @@ def separar_abastecimentoV2(page: ft.Page, navigate_to, header, arguments):
             
             if codendereco_input == codendereco_picking:
                 response = requests.put(
-                    f"{base_url}/separar_abastecimentoV2/{numos}",
+                    f"{get_base_url()}/separar_abastecimentoV2/{numos}",
                     json={
                         "numos": numos,
                         "codfilial": codfilial,
@@ -362,7 +362,7 @@ def separar_abastecimentoV2(page: ft.Page, navigate_to, header, arguments):
 
         def validar_picking_capacidadde(input_picking, input_capacidade, page):
             response = requests.post(
-                f"{base_url}/separar_abastecimentoV2/{numos}",
+                f"{get_base_url()}/separar_abastecimentoV2/{numos}",
                 json={
                     "numos": numos,
                     "codfilial": codfilial,

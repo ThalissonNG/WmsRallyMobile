@@ -1,6 +1,6 @@
 import flet as ft
 import requests
-from routes.config.config import base_url, user_info, colorVariaveis
+from routes.config.config import get_base_url, user_info, colorVariaveis
 
 def transferir_produto(page, navigate_to, header):
     matricula = user_info.get("matricula")
@@ -103,7 +103,7 @@ def transferir_produto(page, navigate_to, header):
             return
         try:
             resp = requests.post(
-                f"{base_url}/transferirProduto",
+                f"{get_base_url()}/transferirProduto",
                 json={
                     "action": "consultarEndereco",
                     "codenderecoAtual": endereco,
@@ -164,7 +164,7 @@ def transferir_produto(page, navigate_to, header):
             return
         try:
             resp = requests.post(
-                f"{base_url}/transferirProduto",
+                f"{get_base_url()}/transferirProduto",
                 json={
                     "action": "consultarProduto",
                     "codbarra": codbarra,
@@ -206,7 +206,7 @@ def transferir_produto(page, navigate_to, header):
             return
         try:
             resp = requests.post(
-                f"{base_url}/transferirProduto",
+                f"{get_base_url()}/transferirProduto",
                 json={
                     "action": "transferir",
                     "codbarra": codbarra,

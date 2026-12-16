@@ -1,6 +1,6 @@
 import flet as ft
 import requests
-from routes.config.config import base_url, colorVariaveis, user_info
+from routes.config.config import get_base_url, colorVariaveis, user_info
 
 def abastecimentoV2(page: ft.Page, navigate_to, header):
     matricula = user_info.get("matricula")
@@ -22,7 +22,7 @@ def abastecimentoV2(page: ft.Page, navigate_to, header):
         print(f"Buscar OS: {numos}")
 
         response = requests.post(
-            base_url + "/abastecimentoV2",
+            get_base_url() + "/abastecimentoV2",
             json={
                 "numos": numos,
                 "matricula": matricula,

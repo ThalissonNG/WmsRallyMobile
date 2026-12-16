@@ -1,6 +1,6 @@
 import flet as ft
 import requests
-from routes.config.config import base_url, colorVariaveis, user_info
+from routes.config.config import get_base_url, colorVariaveis, user_info
 
 
 def separar_pedido(page: ft.Page, navigate_to, header):
@@ -21,7 +21,7 @@ def separar_pedido(page: ft.Page, navigate_to, header):
     def buscar_itens():
         try:
             resp = requests.post(
-                f"{base_url}/separarPedidoMultiplos",
+                f"{get_base_url()}/separarPedidoMultiplos",
                 json={"action": "buscar_dados", "matricula": matricula, "codfilial": codfilial},
             )
             resp.raise_for_status()
@@ -267,7 +267,7 @@ def separar_pedido(page: ft.Page, navigate_to, header):
 
         try:
             resp = requests.post(
-                f"{base_url}/separarPedidoMultiplos",
+                f"{get_base_url()}/separarPedidoMultiplos",
                 json={
                     "action": "finalizar",
                     "matricula": matricula,

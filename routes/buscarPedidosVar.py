@@ -1,6 +1,6 @@
 import flet as ft
 import requests
-from routes.config.config import base_url, colorVariaveis, user_info
+from routes.config.config import get_base_url, colorVariaveis, user_info
 
 def buscar_pedido_var(page: ft.Page, navigate_to, header):
     matricula = user_info.get("matricula")
@@ -23,7 +23,7 @@ def buscar_pedido_var(page: ft.Page, navigate_to, header):
         
         print(f"Buscando pedido: {numped} para matricula: {matricula} na filial: {codfilial}")
         response = requests.post(
-            f"{base_url}/buscarPedidoVar",
+            f"{get_base_url()}/buscarPedidoVar",
             json={
                 "codfilial": codfilial,
                 "matricula": matricula,

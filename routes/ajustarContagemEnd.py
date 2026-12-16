@@ -4,7 +4,7 @@ import json
 import flet as ft
 import requests
 
-from routes.config.config import base_url, colorVariaveis, snack_bar, user_info
+from routes.config.config import get_base_url, colorVariaveis, snack_bar, user_info
 
 
 def ajustar_contagem_end(page, navigate_to, header):
@@ -223,7 +223,7 @@ def ajustar_contagem_end(page, navigate_to, header):
 
         try:
             response = requests.post(
-                f"{base_url}/contagem_inventario_end",
+                f"{get_base_url()}/contagem_inventario_end",
                 json=payload,
             )
 
@@ -290,7 +290,7 @@ def ajustar_contagem_end(page, navigate_to, header):
 
         try:
             response = requests.get(
-                f"{base_url}/contagem_inventario_end",
+                f"{get_base_url()}/contagem_inventario_end",
                 params={"codbarra": codbarra},
             )
             dados = response.json()

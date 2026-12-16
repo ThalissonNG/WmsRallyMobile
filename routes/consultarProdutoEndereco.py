@@ -1,6 +1,6 @@
 import flet as ft
 import requests
-from routes.config.config import base_url, user_info, colorVariaveis
+from routes.config.config import get_base_url, user_info, colorVariaveis
 
 def consultar_produto_endereco(navigate_to, header):
     matricula = user_info.get("matricula")
@@ -152,7 +152,7 @@ def consultar_produto_endereco(navigate_to, header):
     def consultar_produto(codbarra, e):
         try:
             response = requests.post(
-                f"{base_url}/consultarProdutoEndereco",
+                f"{get_base_url()}/consultarProdutoEndereco",
                 json={"codbarra": codbarra,
                     "codfilial": codfilial},
             )
@@ -254,7 +254,7 @@ def consultar_produto_endereco(navigate_to, header):
 
         try:
             response = requests.post(
-                f"{base_url}/consultarProdutoEndereco",
+                f"{get_base_url()}/consultarProdutoEndereco",
                 json={"codendereco": codendereco_valor},
             )
             if response.status_code == 200:

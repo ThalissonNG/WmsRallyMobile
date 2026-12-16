@@ -1,6 +1,6 @@
 import flet as ft
 import requests
-from routes.config.config import base_url, colorVariaveis, user_info
+from routes.config.config import get_base_url, colorVariaveis, user_info
 
 def buscar_pedido_dist(page: ft.Page, navigate_to, header):
     matricula = user_info.get("matricula")
@@ -33,7 +33,7 @@ def buscar_pedido_dist(page: ft.Page, navigate_to, header):
             on_click=lambda e: atribuir_etiqueta(numped, input_codetiqueta.value, codfilial, matricula)
         )
         response = requests.get(
-            f"{base_url}/buscarPedidoDist",
+            f"{get_base_url()}/buscarPedidoDist",
             params={
                 "codfilial": codfilial,
                 "matricula": matricula,
@@ -63,7 +63,7 @@ def buscar_pedido_dist(page: ft.Page, navigate_to, header):
         
         print(f"Atribuindo etiqueta {codetiqueta} ao pedido {numped} para matricula: {matricula} na filial: {codfilial}")
         response = requests.put(
-            f"{base_url}/buscarPedidoDist",
+            f"{get_base_url()}/buscarPedidoDist",
             json={
                 "numped": numped,
                 "codetiqueta": codetiqueta,

@@ -1,7 +1,7 @@
 import flet as ft
 import requests
 import datetime
-from routes.config.config import base_url, colorVariaveis, user_info
+from routes.config.config import get_base_url, colorVariaveis, user_info
 
 def contagem_inventario(e, navigate_to, header):
     matricula = user_info.get('matricula')
@@ -44,7 +44,7 @@ def contagem_inventario(e, navigate_to, header):
         """Faz uma requisição para o endpoint /resumo_contagem e atualiza o container de resumo."""
         try:
             response = requests.post(
-                f"{base_url}/resumo_contagem",
+                f"{get_base_url()}/resumo_contagem",
                 json={
                     "dados_os": dados_os
                 }
@@ -126,7 +126,7 @@ def contagem_inventario(e, navigate_to, header):
         def confirmar_edicao(e):
             # Realiza uma requisição para atualizar a quantidade (endpoint '/editar_contagem' é um exemplo)
             response = requests.post(
-                f"{base_url}/contagem_inventario",
+                f"{get_base_url()}/contagem_inventario",
                 json={
                     "codprod": item[0],
                     "nova_quantidade": novo_qt.value,
@@ -195,7 +195,7 @@ def contagem_inventario(e, navigate_to, header):
         
         def confirmar_codbarra(e, codbarra):
             response = requests.post(
-                f"{base_url}/contagem_inventario",
+                f"{get_base_url()}/contagem_inventario",
                 json={
                     "codbarra": codbarra,
                     "matricula": matricula,
@@ -259,7 +259,7 @@ def contagem_inventario(e, navigate_to, header):
         
         def confirmar_quantidade(e):
             response = requests.post(
-                f"{base_url}/contagem_inventario",
+                f"{get_base_url()}/contagem_inventario",
                 json={
                     "codbarra": codbarra,
                     "quantidade": campo_quantidade.value,
@@ -351,7 +351,7 @@ def contagem_inventario(e, navigate_to, header):
         btn.disabled = True
         e.page.update()
         response = requests.post(
-            f"{base_url}/contagem_inventario",
+            f"{get_base_url()}/contagem_inventario",
             json={
                 "dados_os": dados_os,
                 "matricula": matricula,
@@ -382,7 +382,7 @@ def contagem_inventario(e, navigate_to, header):
     def buscar_os(e, codfilial, matricula):
         try:
             response = requests.post(
-                f"{base_url}/contagem_inventario",
+                f"{get_base_url()}/contagem_inventario",
                 json={"codfilial": codfilial, "matricula": matricula}
             )
             if response.status_code in [200, 202]:

@@ -1,6 +1,6 @@
 import flet as ft
 import requests
-from routes.config.config import base_url, user_info, colorVariaveis
+from routes.config.config import get_base_url, user_info, colorVariaveis
 
 def buscar_etiqueta(navigate_to, header):
     matricula = user_info.get("matricula", "N/A")
@@ -12,7 +12,7 @@ def buscar_etiqueta(navigate_to, header):
     def consultarEtiqueta(page, codetiqueta):
         try:
             response = requests.post(
-                f"{base_url}/consultarEtiqueta",
+                f"{get_base_url()}/consultarEtiqueta",
                 json={"codetiqueta": codetiqueta},
             )
             if response.status_code == 200:

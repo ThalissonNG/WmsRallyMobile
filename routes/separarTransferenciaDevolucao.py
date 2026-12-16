@@ -1,6 +1,6 @@
 import flet as ft
 import requests
-from routes.config.config import base_url, colorVariaveis, user_info
+from routes.config.config import get_base_url, colorVariaveis, user_info
 
 # Placeholder de requisição: sempre que atualizar a quantidade separada
 # retorne 200 se a requisição der certo ou 303 se der errado.
@@ -8,7 +8,7 @@ def requisicao_atualizar_quantidade(payload: dict) -> int:
     print(f"Payload para atualizar quantidade: {payload}")
     try:
         response = requests.post(
-            f"{base_url}/buscar_dados_transferencia_devolucao",
+            f"{get_base_url()}/buscar_dados_transferencia_devolucao",
             json={
                 "payload": payload,
                 "action": "atualizar_qt_separada"
@@ -33,7 +33,7 @@ def separar_transferencia_devolucao(e, navigate_to, header, arguments):
     
     try:
         response = requests.post(
-            f"{base_url}/buscar_dados_transferencia_devolucao",
+            f"{get_base_url()}/buscar_dados_transferencia_devolucao",
             json={
                 "matricula": matricula,
                 "codfilial": codfilial,
@@ -84,7 +84,7 @@ def separar_transferencia_devolucao(e, navigate_to, header, arguments):
     def envio_resumo(dados_resumo, page, navigate_to, itens_sucesso, numnota):
         try:
             response = requests.post(
-                f"{base_url}/finalizar_transferencia_devolucao",
+                f"{get_base_url()}/finalizar_transferencia_devolucao",
                 json={
                     "dados_resumo": dados_resumo,
                     "matricula": matricula,

@@ -1,7 +1,7 @@
 import flet as ft
 import requests
 
-from routes.config.config import base_url, colorVariaveis, user_info
+from routes.config.config import get_base_url, colorVariaveis, user_info
 
 
 def os_avulsa_entrada(page, navigate_to, header):
@@ -136,7 +136,7 @@ def os_avulsa_entrada(page, navigate_to, header):
         page.update()
 
         try:
-            response = requests.post(f"{base_url}/os_avulsa_entrada", json=payload)
+            response = requests.post(f"{get_base_url()}/os_avulsa_entrada", json=payload)
             response.raise_for_status()
             dados_os = response.json().get("dados_os")
             renderizar_dados_os(dados_os)
@@ -233,7 +233,7 @@ def _validar_codbarra(e, page, navigate_to, campo, dynamic_section, codprod, des
 
     try:
         resp = requests.post(
-            f"{base_url}/os_avulsa_entrada",
+            f"{get_base_url()}/os_avulsa_entrada",
             json={
                 "codprod": codprod,
                 "codbarra": entrada,
@@ -367,7 +367,7 @@ def _validar_endereco( e, page, navigate_to, campo, dynamic_section, codprod, nu
     print(payload)
 
     try:
-        resp = requests.post(f"{base_url}/os_avulsa_entrada", json=payload)
+        resp = requests.post(f"{get_base_url()}/os_avulsa_entrada", json=payload)
         resp.raise_for_status()
         snack_bar(
             "Produto guardado com sucesso!",

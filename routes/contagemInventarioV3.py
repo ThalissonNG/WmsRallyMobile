@@ -3,7 +3,7 @@ import datetime
 import flet as ft
 import requests
 
-from routes.config.config import base_url, colorVariaveis, snack_bar, user_info
+from routes.config.config import get_base_url, colorVariaveis, snack_bar, user_info
 
 
 def contagem_inventario_v3(page, navigate_to, header):
@@ -75,7 +75,7 @@ def contagem_inventario_v3(page, navigate_to, header):
 
         try:
             response = requests.post(
-                f"{base_url}/resumo_contagem",
+                f"{get_base_url()}/resumo_contagem",
                 json={"dados_os": state["dados_os"]},
             )
             if response.status_code == 200:
@@ -396,7 +396,7 @@ def contagem_inventario_v3(page, navigate_to, header):
                 payload["codendereco"] = codendereco
 
             response = requests.post(
-                f"{base_url}/contagem_inventario",
+                f"{get_base_url()}/contagem_inventario",
                 json=payload,
             )
             dados = response.json()
@@ -447,7 +447,7 @@ def contagem_inventario_v3(page, navigate_to, header):
 
         try:
             response = requests.post(
-                f"{base_url}/contagem_inventario",
+                f"{get_base_url()}/contagem_inventario",
                 json={
                     "codbarra": codbarra_field.value,
                     "matricula": matricula,
@@ -492,7 +492,7 @@ def contagem_inventario_v3(page, navigate_to, header):
 
         try:
             response = requests.post(
-                f"{base_url}/contagem_inventario",
+                f"{get_base_url()}/contagem_inventario",
                 json={
                     "codbarra": codbarra_field.value,
                     "quantidade": quantidade_field.value,
@@ -543,7 +543,7 @@ def contagem_inventario_v3(page, navigate_to, header):
 
         try:
             response = requests.post(
-                f"{base_url}/contagem_inventario",
+                f"{get_base_url()}/contagem_inventario",
                 json={
                     "codprod": item[0],
                     "nova_quantidade": edit_quantidade_field.value,
@@ -578,7 +578,7 @@ def contagem_inventario_v3(page, navigate_to, header):
         page.update()
         try:
             response = requests.post(
-                f"{base_url}/contagem_inventario",
+                f"{get_base_url()}/contagem_inventario",
                 json={
                     "dados_os": state["dados_os"],
                     "matricula": matricula,

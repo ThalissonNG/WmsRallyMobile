@@ -1,7 +1,7 @@
 import flet as ft
 import requests
 
-from routes.config.config import base_url, colorVariaveis, user_info
+from routes.config.config import get_base_url, colorVariaveis, user_info
 
 
 def buscar_transferencia_devolucao_v2(page: ft.Page, navigate_to, header):
@@ -40,7 +40,7 @@ def buscar_transferencia_devolucao_v2(page: ft.Page, navigate_to, header):
 
         try:
             response = requests.post(
-                f"{base_url}/transferenciaDevolucaoV2/iniciar",
+                f"{get_base_url()}/transferenciaDevolucaoV2/iniciar",
                 json={
                     "numnota": numnota,
                     "codfornec": codfornec,

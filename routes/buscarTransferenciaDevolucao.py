@@ -1,6 +1,6 @@
 import flet as ft
 import requests
-from routes.config.config import base_url, colorVariaveis, user_info
+from routes.config.config import get_base_url, colorVariaveis, user_info
 
 def buscar_transferencia_devolucao(e, navigate_to, header):
     matricula = user_info.get('matricula')
@@ -10,7 +10,7 @@ def buscar_transferencia_devolucao(e, navigate_to, header):
     def transferencia_devolucao(codfornec, numnota, codfilial):
         try:
             response = requests.post(
-                f"{base_url}/consultar_transferencia_devolucao",
+                f"{get_base_url()}/consultar_transferencia_devolucao",
                 json={
                     "numnota": numnota,
                     "codfornec": codfornec,

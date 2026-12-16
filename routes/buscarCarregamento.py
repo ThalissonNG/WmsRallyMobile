@@ -1,6 +1,6 @@
 import flet as ft
 import requests
-from routes.config.config import colorVariaveis, user_info, base_url, snack_bar
+from routes.config.config import colorVariaveis, user_info, get_base_url, snack_bar
 
 
 def buscar_carregamento(page: ft.Page, navigate_to, header):
@@ -12,7 +12,7 @@ def buscar_carregamento(page: ft.Page, navigate_to, header):
             snack_bar("Digite o número do carregamento", colorVariaveis['erro'], colorVariaveis['texto'], page)
             return False
         try:
-            url = f"{base_url}/buscar_carregamento/{numcar}"
+            url = f"{get_base_url()}/buscar_carregamento/{numcar}"
             payload = {
                 "codfilial": codfilial,
                 "matricula": matricula,

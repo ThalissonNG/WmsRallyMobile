@@ -1,6 +1,6 @@
 import flet as ft
 import requests
-from routes.config.config import base_url, colorVariaveis, user_info
+from routes.config.config import get_base_url, colorVariaveis, user_info
 
 def buscar_pedido(page: ft.Page, navigate_to, header):
     print("Entrou na tela de buscar pedido")
@@ -60,7 +60,7 @@ def buscar_pedido(page: ft.Page, navigate_to, header):
     def em_aberto(matricula, codfilial):
         try:
             resp = requests.post(
-                f"{base_url}/buscarPedidoMultiplos",
+                f"{get_base_url()}/buscarPedidoMultiplos",
                 json={
                     "action": "aberto",
                     "matricula": matricula,
@@ -84,7 +84,7 @@ def buscar_pedido(page: ft.Page, navigate_to, header):
     def pedido_manual(lista_de_pedidos: list[str]):
         try:
             resp = requests.post(
-                f"{base_url}/buscarPedidoMultiplos",
+                f"{get_base_url()}/buscarPedidoMultiplos",
                 json={
                     "action": "manual",
                     "numped": lista_de_pedidos,
@@ -107,7 +107,7 @@ def buscar_pedido(page: ft.Page, navigate_to, header):
     def pedido_automatico():
         try:
             resp = requests.post(
-                f"{base_url}/buscarPedidoMultiplos",
+                f"{get_base_url()}/buscarPedidoMultiplos",
                 json={
                     "action": "automatico",
                     "matricula": matricula,

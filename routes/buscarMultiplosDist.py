@@ -1,6 +1,6 @@
 import flet as ft
 import requests
-from routes.config.config import base_url, colorVariaveis, user_info, snack_bar
+from routes.config.config import get_base_url, colorVariaveis, user_info, snack_bar
 
 def buscar_multiplos_dist(page: ft.Page, navigate_to, header):
     matricula = user_info.get("matricula")
@@ -21,7 +21,7 @@ def buscar_multiplos_dist(page: ft.Page, navigate_to, header):
 
     def buscar_pedido(matricula, codfilial):
         response = requests.get(
-            f"{base_url}/buscar_multiplos_pedido",
+            f"{get_base_url()}/buscar_multiplos_pedido",
             params={
                 "matricula": matricula,
                 "codfilial": codfilial
@@ -60,7 +60,7 @@ def buscar_multiplos_dist(page: ft.Page, navigate_to, header):
 
         try:
             response = requests.put(
-                f"{base_url}/buscar_multiplos_pedido", # Assumindo PUT para salvar baseado no padrão do buscarPedidosDIst.py
+                f"{get_base_url()}/buscar_multiplos_pedido", # Assumindo PUT para salvar baseado no padrão do buscarPedidosDIst.py
                 json={
                     "matricula": matricula,
                     "codfilial": codfilial,

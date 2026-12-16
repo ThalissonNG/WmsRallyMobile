@@ -3,7 +3,7 @@ import uuid
 import flet as ft
 import requests
 
-from routes.config.config import base_url, colorVariaveis, user_info
+from routes.config.config import get_base_url, colorVariaveis, user_info
 
 
 def separar_transferencia_devolucao_v2(
@@ -55,7 +55,7 @@ def separar_transferencia_devolucao_v2(
     def consultar_estado(mostrar_erro=True):
         try:
             response = requests.get(
-                f"{base_url}/transferenciaDevolucaoV2/{numnota}",
+                f"{get_base_url()}/transferenciaDevolucaoV2/{numnota}",
                 params={"codfilial": codfilial, "matricula": matricula},
                 timeout=30,
             )
@@ -195,7 +195,7 @@ def separar_transferencia_devolucao_v2(
             page.update()
             try:
                 response = requests.post(
-                    f"{base_url}/transferenciaDevolucaoV2/{numnota}/separar",
+                    f"{get_base_url()}/transferenciaDevolucaoV2/{numnota}/separar",
                     json={
                         "id_operacao": id_operacao,
                         "item_id": item.get("item_id"),
@@ -242,7 +242,7 @@ def separar_transferencia_devolucao_v2(
             page.update()
             try:
                 response = requests.patch(
-                    f"{base_url}/transferenciaDevolucaoV2/{numnota}/pular",
+                    f"{get_base_url()}/transferenciaDevolucaoV2/{numnota}/pular",
                     json={
                         "item_id": item.get("item_id"),
                         "codprod": item.get("codprod"),
@@ -393,7 +393,7 @@ def separar_transferencia_devolucao_v2(
     def finalizar_separacao(confirmar_divergencias):
         try:
             response = requests.post(
-                f"{base_url}/transferenciaDevolucaoV2/{numnota}/finalizar",
+                f"{get_base_url()}/transferenciaDevolucaoV2/{numnota}/finalizar",
                 json={
                     "codfilial": codfilial,
                     "matricula": matricula,
