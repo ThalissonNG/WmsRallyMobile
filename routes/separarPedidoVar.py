@@ -1,5 +1,6 @@
 import flet as ft
 import requests
+from routes.separacao_guard import SeparacaoGuard, REQUEST_TIMEOUT
 from routes.config.config import get_base_url, colorVariaveis, user_info
 
 def separar_pedido_var(page: ft.Page, navigate_to, header, arguments=None):
@@ -19,7 +20,7 @@ def separar_pedido_var(page: ft.Page, navigate_to, header, arguments=None):
         content=ft.Column(
             spacing=10,
             controls=[
-                
+
             ],
             scroll=ft.ScrollMode.AUTO,
             expand=True
@@ -30,7 +31,7 @@ def separar_pedido_var(page: ft.Page, navigate_to, header, arguments=None):
         content=ft.Column(
             spacing=10,
             controls=[
-                
+
             ],
             scroll=ft.ScrollMode.AUTO,
             expand=True
@@ -63,6 +64,8 @@ def separar_pedido_var(page: ft.Page, navigate_to, header, arguments=None):
         expand=1
     )
 
+    guard = SeparacaoGuard(page, abas, lambda: buscar_itens_pedido(pedido, codfilial))
+
     def snack_bar(mensagem, bgcolor, color, page):
         snack = ft.SnackBar(
             content=ft.Text(
@@ -79,16 +82,18 @@ def separar_pedido_var(page: ft.Page, navigate_to, header, arguments=None):
             f"{get_base_url()}/separarPedidoVar/{numped}",
             params={
                 "codfilial": codfilial,
-            }
+            },
+            timeout=REQUEST_TIMEOUT,
         )
         resposta = response.json()
 
         if response.status_code == 200:
             itens = resposta.get("data", [])
-            resumo = resposta.get("resumo", [])
+            resumo = resposta.get("resumo") or []
             print(f"Resumo do pedido {numped}: {itens}")
             # print(f"Itens do pedido {numped}: {itens}")
-            
+
+            guard.nova_etapa()
             aba_separar.content.controls.clear()
             aba_resumo.content.controls.clear()
             if itens:
@@ -102,15 +107,16 @@ def separar_pedido_var(page: ft.Page, navigate_to, header, arguments=None):
                 )
                 for res in resumo:
                     aba_resumo.content.controls.extend(construir_resumo(res))
-            
+
             page.update()
             return itens
         else:
             mensagem = resposta.get("message")
             print(f"Erro ao buscar itens do pedido {numped}: {mensagem}")
-            return []
+            raise RuntimeError(mensagem or "Não foi possível atualizar o pedido.")
 
     def construir_endereco(item):
+        guard.nova_etapa()
         # print(f"Construindo endereço para o item: {item}")
         qt_separada = int(item[5])
         codendereco_item = int(item[8])
@@ -121,6 +127,7 @@ def separar_pedido_var(page: ft.Page, navigate_to, header, arguments=None):
         apto_item = item[13]
         tipo_entrega = item[15] if item[15] is not None else "Entrega Própria"
 
+        @guard.operacao()
         def validar_endereco(e):
             print("Validando endereço...")
             print(f"Endereco esperado: {codendereco_item}")
@@ -188,6 +195,7 @@ def separar_pedido_var(page: ft.Page, navigate_to, header, arguments=None):
     ]
 
     def contruir_produto(item):
+        guard.nova_etapa()
         codprod_item = item[1]
         codfab_item = item[2]
         descricao_item = item[3]
@@ -198,75 +206,73 @@ def separar_pedido_var(page: ft.Page, navigate_to, header, arguments=None):
         codendereco_item = item[8]
         print(f"Qt restante do item {codprod_item}: {qt_restante_item}")
 
+        @guard.operacao(reconciliar=True)
         def validar_codbarras(e, codprod_item, codbarra):
             print(f"Codfilial: {codfilial}, Pedido: {pedido}")
             # print(f"Validando código de barras {codbarra} para o produto {codprod_item}")
-            try:
-                response = requests.get(
-                    f"{get_base_url()}/separarPedidoVar/{pedido}",
-                    params={
-                        "codfilial": codfilial,
-                        "codprod": codprod_item,
-                        "codbarra": codbarra,
-                        "qtrestante": qt_restante_item,
-                        "codendereco": codendereco_item
-                    }
-                )
-                resposta = response.json()
+            response = requests.get(
+                f"{get_base_url()}/separarPedidoVar/{pedido}",
+                params={
+                    "codfilial": codfilial,
+                    "codprod": codprod_item,
+                    "codbarra": codbarra,
+                    "qtrestante": qt_restante_item,
+                    "codendereco": codendereco_item
+                },
+                timeout=REQUEST_TIMEOUT,
+            )
+            if response.status_code >= 500:
+                response.raise_for_status()
+            resposta = response.json()
 
-                if response.status_code == 200:
-                    item = buscar_itens_pedido(pedido, codfilial)
-                    print(f"Resta ainda conferir {item[6]} unidades do item {codprod_item}")
-                    
+            if response.status_code == 200:
+                item = buscar_itens_pedido(pedido, codfilial)
+                # A consulta já apresenta a conclusão quando não há mais itens.
+
+                if item:
                     aba_separar.content.controls.clear()
                     aba_separar.content.controls.extend(contruir_produto(item))
                     page.update()
 
-                    mensagem = resposta.get("message")
-                    snack_bar(mensagem, colorVariaveis['sucesso'], colorVariaveis['textoPreto'], page)
-                elif response.status_code == 202:
-                    snack_bar("Produto totalmente separado!", colorVariaveis['sucesso'], colorVariaveis['textoPreto'], page)
+                mensagem = resposta.get("message")
+                snack_bar(mensagem, colorVariaveis['sucesso'], colorVariaveis['textoPreto'], page)
+            elif response.status_code == 202:
+                snack_bar("Produto totalmente separado!", colorVariaveis['sucesso'], colorVariaveis['textoPreto'], page)
 
-                    item = buscar_itens_pedido(pedido, codfilial)
+                item = buscar_itens_pedido(pedido, codfilial)
 
-                    aba_separar.content.controls.clear()
-                    aba_separar.content.controls.extend(construir_endereco(item))
-                    page.update()
-                    return
-                else:
-                    mensagem = resposta.get("message")
-                    snack_bar(mensagem, colorVariaveis['erro'], colorVariaveis['texto'], page)
-            except Exception as e:
-                print(f"Erro ao validar código de barras: {e}")
+                # buscar_itens_pedido já monta o próximo endereço ou a conclusão.
+                return
+            else:
+                mensagem = resposta.get("message")
+                snack_bar(mensagem, colorVariaveis['erro'], colorVariaveis['texto'], page)
 
-            snack_bar(f"Código de barras {codbarra} validado com sucesso para o produto {codprod_item}!", colorVariaveis['sucesso'], colorVariaveis['textoPreto'], page)
 
+        @guard.operacao(reconciliar=True)
         def pular_produto(e, codprod_item):
-            try:
-                response = requests.patch(
-                    f"{get_base_url()}/separarPedidoVar/{pedido}",
-                    json={
-                        "codprod": codprod_item,
-                        "action": "pular"
-                    }
-                )
-                resposta = response.json()
+            response = requests.patch(
+                f"{get_base_url()}/separarPedidoVar/{pedido}",
+                json={
+                    "codprod": codprod_item,
+                    "action": "pular"
+                },
+                timeout=REQUEST_TIMEOUT,
+            )
+            if response.status_code >= 500:
+                response.raise_for_status()
+            resposta = response.json()
 
-                if response.status_code == 200:
-                    item = buscar_itens_pedido(pedido, codfilial)
-                    print(f"Resta ainda conferir {item[6]} unidades do item {codprod_item}")
-                    
-                    aba_separar.content.controls.clear()
-                    aba_separar.content.controls.extend(construir_endereco(item))
-                    page.update()
+            if response.status_code == 200:
+                item = buscar_itens_pedido(pedido, codfilial)
+                # A consulta já apresenta a conclusão quando não há mais itens.
 
-                    mensagem = resposta.get("message")
-                    snack_bar(mensagem, colorVariaveis['sucesso'], colorVariaveis['textoPreto'], page)
-                else:
-                    mensagem = resposta.get("message")
-                    snack_bar(mensagem, colorVariaveis['erro'], colorVariaveis['texto'], page)
-            except Exception as e:
-                print(f"Erro ao pular produto: {e}")
+                # buscar_itens_pedido já monta o próximo endereço ou a conclusão.
+
+                mensagem = resposta.get("message")
+                snack_bar(mensagem, colorVariaveis['sucesso'], colorVariaveis['textoPreto'], page)
+            else:
+                mensagem = resposta.get("message")
+                snack_bar(mensagem, colorVariaveis['erro'], colorVariaveis['texto'], page)
 
         input_codbarras = ft.TextField(
             label="Código de Barras",
@@ -339,7 +345,7 @@ def separar_pedido_var(page: ft.Page, navigate_to, header, arguments=None):
             print(f"Produto {codprod_resumo} separado com excesso de {qt_separada_resumo - qt_pedida_resumo} unidades.")
             cor_resumo = colorVariaveis['erro']
             cor_resumo_texto = colorVariaveis['texto']
-        
+
 
         return [
             ft.Container(
@@ -388,35 +394,38 @@ def separar_pedido_var(page: ft.Page, navigate_to, header, arguments=None):
                 )
         ]
 
+    @guard.operacao(reconciliar=True, verificar_etapa=False)
     def finalizar_separacao(numped):
-        try:
-            response = requests.post(
-                f"{get_base_url()}/separarPedidoVar/{numped}",
-                json={
-                    "matricula": matricula,
-                    "codfilial": codfilial
-                }
-            )
-            resposta = response.json()
+        response = requests.post(
+            f"{get_base_url()}/separarPedidoVar/{numped}",
+            json={
+                "matricula": matricula,
+                "codfilial": codfilial
+            },
+            timeout=REQUEST_TIMEOUT,
+        )
+        if response.status_code >= 500:
+            response.raise_for_status()
+        resposta = response.json()
 
-            if response.status_code == 200:
-                mensagem = resposta.get("message")
-                snack_bar(mensagem, colorVariaveis['sucesso'], colorVariaveis['textoPreto'], page)
-                navigate_to("/buscar_pedido_varejo")
-            else:
-                mensagem = resposta.get("message")
-                snack_bar(mensagem, colorVariaveis['erro'], colorVariaveis['texto'], page)
-        except Exception as e:
-            print(f"Erro ao finalizar separação do pedido: {e}")
+        if response.status_code == 200:
+            mensagem = resposta.get("message")
+            snack_bar(mensagem, colorVariaveis['sucesso'], colorVariaveis['textoPreto'], page)
+            navigate_to("/buscar_pedido_varejo")
+        else:
+            mensagem = resposta.get("message")
+            snack_bar(mensagem, colorVariaveis['erro'], colorVariaveis['texto'], page)
 
     itens = buscar_itens_pedido(pedido, codfilial)
     # print(f"Itens para separar do pedido {itens}")
-    
+
     return ft.View(
         route="/separar_pedido_dist",
         controls=[
             header,
             titulo,
+            guard.aviso,
+            guard.btn_atualizar,
             abas
         ]
     )
