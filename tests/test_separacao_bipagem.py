@@ -91,6 +91,38 @@ class BipagemTest(unittest.TestCase):
                 button.on_click(None)
                 self.assertEqual(req.call_count, 4)
 
+    def test_foco_no_campo_atual_apos_desbloquear(self):
+        for suffix in ('Var', 'Dist'):
+            with self.subTest(tela=suffix), patch('requests.get') as req:
+                req.return_value = response()
+                page, view, tabs, field, _, _ = self.montar(suffix)
+                focused = []
+
+                def montar_campos():
+                    for control in tabs.tabs[0].content.controls:
+                        if isinstance(control, ft.TextField):
+                            control.page = page
+
+                def registrar_foco(control):
+                    self.assertFalse(tabs.disabled)
+                    focused.append(control)
+
+                page.update.side_effect = montar_campos
+                with patch.object(ft.TextField, 'focus', autospec=True,
+                                  side_effect=registrar_foco):
+                    field.value = '789'
+                    field.on_submit(None)
+                    current = tabs.tabs[0].content.controls[5]
+                    self.assertIs(focused[-1], current)
+                    self.assertIsNot(current, field)
+                    focused.clear()
+                    req.side_effect = requests.Timeout('Sem resposta')
+                    current.on_submit(None)
+                    self.assertEqual(focused, [])
+                    req.side_effect = None
+                    view.controls[-2].on_click(None)
+                    self.assertIs(focused[-1], tabs.tabs[0].content.controls[-2])
+
     def test_conclusao_sem_itens_nao_reutiliza_controle_antigo(self):
         for suffix in ('Var', 'Dist'):
             with self.subTest(tela=suffix), patch('requests.get') as req:

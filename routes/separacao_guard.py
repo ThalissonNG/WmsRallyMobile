@@ -16,6 +16,7 @@ class SeparacaoGuard:
         self._lock = Lock()
         self._etapa = 0
         self._pendente = False
+        self.campo_foco = None
         self.aviso = ft.Text(visible=False)
         self.btn_atualizar = ft.ElevatedButton(
             "Consultar pedido antes de continuar",
@@ -26,6 +27,14 @@ class SeparacaoGuard:
     def nova_etapa(self):
         # Eventos de campos substituídos não podem operar com quantidades antigas.
         self._etapa += 1
+        self.campo_foco = None
+
+    def _restaurar_foco(self):
+        # O campo é montado enquanto as abas ainda estão desabilitadas.
+        # autofocus não é reaplicado quando o bloqueio é removido.
+        campo = self.campo_foco
+        if not self._pendente and campo is not None and campo.page is self.page:
+            campo.focus()
 
     def operacao(self, reconciliar=False, verificar_etapa=True):
         etapa = self._etapa
@@ -64,6 +73,7 @@ class SeparacaoGuard:
                     self.aviso.visible = self._pendente
                     try:
                         self.page.update()
+                        self._restaurar_foco()
                     finally:
                         self._lock.release()
             return executar
@@ -94,5 +104,6 @@ class SeparacaoGuard:
             self.btn_atualizar.disabled = False
             try:
                 self.page.update()
+                self._restaurar_foco()
             finally:
                 self._lock.release()

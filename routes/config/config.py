@@ -6,7 +6,7 @@ DEFAULT_SERVER_URL = "http://192.168.1.42:5000"
 SERVER_URL_STORAGE_KEY = "wmsrallymobile.server_url"
 API_PATH = "/wmsMobile"
 server_url = DEFAULT_SERVER_URL
-app_version = '1.10.3'
+app_version = '1.10.4'
 user_info = {}
 colorVariaveis = {
     'botaoAcao': "#0366FF",

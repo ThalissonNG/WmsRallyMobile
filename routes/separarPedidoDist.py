@@ -152,6 +152,7 @@ def separar_pedido_dist(page: ft.Page, navigate_to, header, arguments=None):
             keyboard_type=ft.KeyboardType.NUMBER,
             on_submit=lambda e: validar_endereco(page)
         )
+        guard.campo_foco = input_coendereco
         btn_confirmar_endereco = ft.ElevatedButton(
             "Validar endereço",
             expand=True,
@@ -279,6 +280,7 @@ def separar_pedido_dist(page: ft.Page, navigate_to, header, arguments=None):
             autofocus=True,
             on_submit=lambda e: validar_codbarras(e, codprod_item, input_codbarras.value)
         )
+        guard.campo_foco = input_codbarras
         btn_validar_codbarras = ft.ElevatedButton(
             "Validar Código de Barras",
             expand=True,
